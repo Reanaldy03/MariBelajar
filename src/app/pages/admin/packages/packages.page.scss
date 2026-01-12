@@ -1,0 +1,48 @@
+.bg-light {
+    --background: #f8f9fa;
+}
+
+.package-list {
+    background: transparent;
+    padding: 8px;
+}
+
+.package-item {
+    --background: white;
+    margin-bottom: 8px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+    h2 {
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-bottom: 4px;
+        color: #333;
+    }
+
+    p {
+        font-size: 0.9rem;
+        color: #666;
+    }
+
+    .subjects {
+        font-size: 0.8rem;
+        color: #888;
+        margin-top: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .level-badge {
+        font-weight: 600;
+        color: var(--ion-color-primary);
+        font-size: 0.9rem;
+    }
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    color: #999;
+}

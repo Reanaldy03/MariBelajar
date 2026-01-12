@@ -1,0 +1,50 @@
+<ion-header [translucent]="true">
+    <ion-toolbar color="primary">
+        <ion-buttons slot="start">
+            <ion-back-button defaultHref="/admin/dashboard"></ion-back-button>
+        </ion-buttons>
+        <ion-title>Kelola Paket</ion-title>
+        <ion-buttons slot="end">
+            <ion-button routerLink="/admin/package-form/new">
+                <ion-icon name="add-outline" slot="icon-only"></ion-icon>
+            </ion-button>
+        </ion-buttons>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="bg-light">
+    <ion-refresher slot="fixed" (ionRefresh)="loadPackages($event)">
+        <ion-refresher-content></ion-refresher-content>
+    </ion-refresher>
+
+    <div *ngIf="isLoading" class="ion-text-center ion-padding">
+        <ion-spinner></ion-spinner>
+        <p>Memuat paket...</p>
+    </div>
+
+    <div *ngIf="!isLoading && packages.length === 0" class="empty-state">
+        <p>Belum ada paket tersedia.</p>
+    </div>
+
+    <ion-list *ngIf="!isLoading && packages.length > 0" class="package-list">
+        <ion-item-sliding *ngFor="let pkg of packages">
+            <ion-item lines="none" class="package-item" [style.opacity]="pkg.isActive ? '1' : '0.6'">
+                <ion-label>
+                    <h2>{{ pkg.name }} <ion-badge *ngIf="!pkg.isActive" color="medium">Nonaktif</ion-badge></h2>
+                    <p>{{ formatPrice(pkg.price) }} / {{ pkg.duration }}</p>
+                    <p class="subjects">{{ pkg.subjects }}</p>
+                </ion-label>
+
+                <ion-button slot="end" fill="clear" [routerLink]="['/admin/package-form', pkg.id]">
+                    <ion-icon name="create-outline"></ion-icon>
+                </ion-button>
+            </ion-item>
+
+            <ion-item-options side="end">
+                <ion-item-option color="danger" (click)="deletePackage(pkg)">
+                    <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+                </ion-item-option>
+            </ion-item-options>
+        </ion-item-sliding>
+    </ion-list>
+</ion-content>
